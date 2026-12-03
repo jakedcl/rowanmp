@@ -33,7 +33,7 @@ export async function generateMetadata({
   const record = data as RECORD_BY_SLUG_QUERY_RESULT;
   if (!record) return { title: "Record not found" };
 
-  const images = record.sleeve
+  const images = record.sleeve?.asset
     ? [
         {
           url: urlFor(record.sleeve).width(1200).height(1200).fit("crop").url(),
@@ -68,7 +68,7 @@ export default async function RecordPage({ params }: PageProps) {
   if (!record) notFound();
 
   const name = settings?.name ?? "Rowan Mentley-Peters";
-  const sleeveSrc = record.sleeve
+  const sleeveSrc = record.sleeve?.asset
     ? urlFor(record.sleeve).width(900).height(900).fit("crop").url()
     : null;
 

@@ -20,7 +20,7 @@ export default async function ContactPage() {
   const tagline =
     settings?.tagline ?? "M.S. Student, Biology · SUNY Oneonta";
   const email = settings?.email ?? "mentrs635@oneonta.edu";
-  const portraitSrc = settings?.portrait
+  const portraitSrc = settings?.portrait?.asset
     ? urlFor(settings.portrait).width(720).height(900).fit("crop").url()
     : null;
 
