@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      # Public project identifiers (also in the README). Needed because
+      # src/sanity/env.ts asserts these at import time during build.
+      NEXT_PUBLIC_SANITY_PROJECT_ID: 0mbng8go
+      NEXT_PUBLIC_SANITY_DATASET: production
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      # LayoutProps and other typed-route names come from Next's generated types,
+      # which are gitignored and must be produced before tsc.
+      - run: npx next typegen
+      - run: npm run typecheck
+      - run: npm run build
